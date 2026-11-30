@@ -1,4 +1,4 @@
-/* Hunt Global — redesigned portfolio company websites. One system (Hunt Global type + grid),
+/* Talentbridge — redesigned portfolio company websites. One system (Talentbridge type + grid),
    each company keeps its own colour: set by body[data-v]. */
 :root{--f:'Hanken Grotesk',system-ui,sans-serif;--m:'JetBrains Mono',Menlo,monospace;--ease:cubic-bezier(.2,.8,.2,1);--pad:clamp(20px,5vw,72px);--max:1360px}
 body[data-v="biltflow"]{--bg:#05081f;--bg2:#0a0f2e;--card:#0f1538;--ink:#fff;--body:#aab0cc;--mute:#7a81a6;--line:rgba(255,255,255,.12);--acc:#ff6a2b;--acc-ink:#05081f;--soft:#141b46}

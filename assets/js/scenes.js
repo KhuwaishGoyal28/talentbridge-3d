@@ -1,4 +1,4 @@
-/* Hunt Global — Sample 13 3D engine.
+/* Talentbridge — Sample 13 3D engine.
    ONE WebGL renderer (fixed, pointer-events none) draws every visible [data-3d] slot with scissor/viewport,
    so a page can carry many scenes without running out of GPU contexts. Each scene is procedural and
    tied to the content of its section: the holding core, the house, agents, the globe, the five companies,
@@ -57,7 +57,7 @@ const OBJ = {
   knot(fg) { const geo = new THREE.TorusKnotGeometry(.42, .12, 120, 14); const m = new THREE.Mesh(geo, std(0x161a22, { metalness: .5 })); m.add(new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.TorusKnotGeometry(.42, .125, 60, 6)), new THREE.LineBasicMaterial({ color: ACC, transparent: true, opacity: .55 }))); return m; },
   // HuntJobs: two people matched in a heartbeat ring
   match(fg) { const g = new THREE.Group(); const a = new THREE.Mesh(new THREE.SphereGeometry(.22, 32, 16), glow(ACC, .7)); a.position.x = -.42; const b = new THREE.Mesh(new THREE.SphereGeometry(.22, 32, 16), std(fg)); b.position.x = .42; const link = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .84, 12), glow(ACC, 1)); link.rotation.z = Math.PI / 2; const t = new THREE.Mesh(new THREE.TorusGeometry(.75, .015, 8, 96), glow(ACC, .8)); g.add(a, b, link, t); g.userData.pulse = t; return g; },
-  // Northstar: a humanoid
+  // Skyforge: a humanoid
   humanoid(fg) { const g = new THREE.Group(), m = std(0xd9dde3, { metalness: .6, roughness: .3 }); const body = new THREE.Mesh(new THREE.CapsuleGeometry(.22, .5, 6, 16), m); const head = new THREE.Mesh(new THREE.SphereGeometry(.16, 24, 16), m); head.position.y = .55; const visor = new THREE.Mesh(new THREE.BoxGeometry(.2, .05, .05), glow(ACC, 1.2)); visor.position.set(0, .57, .14); const armL = new THREE.Mesh(new THREE.CapsuleGeometry(.06, .42, 4, 8), m); armL.position.set(-.32, .02, 0); armL.rotation.z = .2; const armR = armL.clone(); armR.position.x = .32; armR.rotation.z = -.2; const legL = new THREE.Mesh(new THREE.CapsuleGeometry(.07, .36, 4, 8), m); legL.position.set(-.11, -.62, 0); const legR = legL.clone(); legR.position.x = .11; g.add(body, head, visor, armL, armR, legL, legR); g.scale.setScalar(.95); return g; },
   // Tribe: a home
   house(fg) { const g = new THREE.Group(); const bx = new THREE.BoxGeometry(.8, .55, .7); const b = new THREE.Mesh(bx, std(0xf1ede6)); b.add(edges(bx, 0x12153d, .5)); const rf = new THREE.ConeGeometry(.66, .42, 4); const r = new THREE.Mesh(rf, std(ACC)); r.position.y = .48; r.rotation.y = Math.PI / 4; const d = new THREE.Mesh(new THREE.BoxGeometry(.16, .26, .02), glow(0xffc36b, .8)); d.position.set(0, -.14, .36); g.add(b, r, d); return g; },
@@ -67,7 +67,7 @@ const OBJ = {
   chip(fg) { const g = new THREE.Group(); const geo = new THREE.BoxGeometry(.9, .1, .9); const c = new THREE.Mesh(geo, std(0x15181e, { metalness: .6 })); c.add(edges(geo, fg, .7)); const core = new THREE.Mesh(new THREE.BoxGeometry(.4, .04, .4), glow(ACC, .9)); core.position.y = .07; g.add(c, core); const pts = []; for (let s = 0; s < 4; s++) for (let i = 0; i < 6; i++) { const o = -.375 + i * .15; const a = s % 2 ? new THREE.Vector3(o, 0, s === 1 ? .45 : -.45) : new THREE.Vector3(s === 0 ? .45 : -.45, 0, o); const b = a.clone().multiplyScalar(1.45); pts.push(a, b); } const tr = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: ACC, transparent: true, opacity: .8 })); g.add(tr); g.userData.core = core; g.rotation.x = .5; return g; },
   floors(fg) { const g = new THREE.Group(); for (let i = 0; i < 8; i++) { const geo = new THREE.BoxGeometry(.9, .05, .7); const m = new THREE.Mesh(geo, std(0x1a1d24, { transparent: true, opacity: .95 })); m.add(edges(geo, i === 7 ? ACC : fg, .8)); m.position.y = -.6 + i * .17; g.add(m); for (const [x, z] of [[-.42, -.32], [.42, -.32], [-.42, .32], [.42, .32]]) { const col = new THREE.Mesh(new THREE.BoxGeometry(.03, .17, .03), std(0x8a8f99)); col.position.set(x, -.6 + i * .17 + .085, z); col.visible = i < 7; g.add(col); } } g.userData.kind = 'floors'; return g; }
 };
-const CO = { biltflow: 'tower', replaice: 'knot', 'replaice-technologies': 'knot', huntjobs: 'match', northstar: 'humanoid', tribe: 'house' };
+const CO = { biltflow: 'tower', replaice: 'knot', 'replaice-technologies': 'knot', huntjobs: 'match', skyforge: 'humanoid', tribe: 'house' };
 const PR = { investment: 'bars', 'venture-building': 'cubes', 'technology-engineering': 'chip', 'construction-intelligence': 'floors' };
 const animObj = (o, t) => {
   const k = o.userData.kind;

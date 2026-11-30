@@ -1,4 +1,4 @@
-/* Hunt Global — Sample 11 shared behaviour (no dependencies). */
+/* Talentbridge — Sample 11 shared behaviour (no dependencies). */
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
@@ -87,7 +87,7 @@
     if (!ok) { note.textContent = 'Please complete the highlighted fields.'; return; }
     const d = new FormData(form);
     const body = `Name: ${d.get('name')}\nEmail: ${d.get('email')}\nCompany: ${d.get('company') || '-'}\nPosition: ${d.get('position') || '-'}\nRegion: ${d.get('region') || '-'}\n\n${d.get('message')}`;
-    location.href = `mailto:hello@huntglobal.co?subject=${encodeURIComponent(d.get('topic') + ' — ' + d.get('name'))}&body=${encodeURIComponent(body)}`;
+    location.href = `mailto:hello@talentbridge.co?subject=${encodeURIComponent(d.get('topic') + ' — ' + d.get('name'))}&body=${encodeURIComponent(body)}`;
     note.textContent = 'Opening your email app…';
   });
   const news = $('#news');
@@ -95,6 +95,6 @@
     e.preventDefault();
     const v = $('#newsEmail').value.trim();
     if (!/^\S+@\S+\.\S+$/.test(v)) return $('#newsEmail').focus();
-    location.href = `mailto:hello@huntglobal.co?subject=${encodeURIComponent('Newsletter subscription')}&body=${encodeURIComponent('Please subscribe: ' + v)}`;
+    location.href = `mailto:hello@talentbridge.co?subject=${encodeURIComponent('Newsletter subscription')}&body=${encodeURIComponent('Please subscribe: ' + v)}`;
   });
 })();

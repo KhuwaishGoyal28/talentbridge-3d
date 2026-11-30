@@ -1,4 +1,4 @@
-// Redesigned websites for the Hunt Global portfolio companies, generated into /ventures/<id>/.
+// Redesigned websites for the Talentbridge portfolio companies, generated into /ventures/<id>/.
 // Copy comes verbatim from each company's live site (crawled 2026-11-16): biltflow.com, replaice.ai,
 // huntjobs.ai, tribeapp.com.au. Images are the companies' own, saved in /assets/co/<id>/.
 // Primary actions point at the live company site / app stores so every button still works.
@@ -26,7 +26,7 @@ const shell = ({ id, title, desc, theme, logo, nav, cta, body, foot }) => `<!doc
 <script>document.documentElement.classList.replace('no-js','js')</script>
 </head>
 <body data-v="${id}">
-<div class="gbar"><div class="w"><a href="/portfolio/">&larr; Hunt Global portfolio</a><span>A Hunt Global company · Governed from Singapore</span></div></div>
+<div class="gbar"><div class="w"><a href="/portfolio/">&larr; Talentbridge portfolio</a><span>A Talentbridge company · Governed from Singapore</span></div></div>
 <header class="vh"><div class="w">
   <a class="vlogo" href="#top" aria-label="${esc(title)} — top">${logo}</a>
   <ul class="vnav">${nav.map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}</ul>
@@ -40,7 +40,7 @@ ${body}
 <footer class="vfoot"><div class="w">
   <div class="top"><div><a class="vlogo" href="#top">${logo}</a><p class="tag">${esc(foot.tag)}</p></div>
   <nav aria-label="Footer">${foot.links.map(([h, t]) => `<a href="${h}"${h.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${esc(t)}</a>`).join('')}</nav></div>
-  <div class="bot"><span>${esc(foot.copy)}</span><span>Part of <a href="/">Hunt Global</a> · <a href="${foot.site}" target="_blank" rel="noopener">Live site &nearr;</a></span></div>
+  <div class="bot"><span>${esc(foot.copy)}</span><span>Part of <a href="/">Talentbridge</a> · <a href="${foot.site}" target="_blank" rel="noopener">Live site &nearr;</a></span></div>
 </div></footer>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module" src="/assets/js/scenes.js?v=${V}"></script>
@@ -69,7 +69,7 @@ const out = {};
     logo: `<img src="${B('logo-white.svg')}" alt="Biltflow">`,
     nav: [['#how', 'How it works'], ['#stages', 'Every stage'], ['#why', 'Why Biltflow'], ['#who', 'Who it’s for'], ['#classes', 'Asset classes']],
     cta: [LIVE, 'Book a walkthrough'],
-    foot: { tag: 'Biltflow — Construction Intelligence. Built to think ahead.', links: [['#how', 'How it works'], ['#stages', 'Every stage'], ['#why', 'Why Biltflow'], ['#who', 'Who it’s for'], ['#classes', 'Asset classes'], ['https://www.linkedin.com/company/biltflow/home/', 'LinkedIn']], copy: '© 2026 Hunt Global Pte. Ltd., Singapore. All rights reserved.', site: LIVE },
+    foot: { tag: 'Biltflow — Construction Intelligence. Built to think ahead.', links: [['#how', 'How it works'], ['#stages', 'Every stage'], ['#why', 'Why Biltflow'], ['#who', 'Who it’s for'], ['#classes', 'Asset classes'], ['https://www.linkedin.com/company/biltflow/home/', 'LinkedIn']], copy: '© 2026 Talentbridge Pte. Ltd., Singapore. All rights reserved.', site: LIVE },
     body: `
 <section class="vhero"><div class="w grid">
   <div>${lbl('Construction Intelligence')}
@@ -141,7 +141,7 @@ const out = {};
   <div class="metrics rv"><div><b>6</b><span>Lifecycle stages. One connected intelligence.</span></div><div><b>100+</b><span>Specialist AI agents. One coordinated workforce.</span></div><div><b>90+</b><span>Systems connected. Plus Biltflow native.</span></div><div><b>Global</b><span>Built to operate across markets, projects and portfolios.</span></div></div>
 </div></section>
 
-<section class="sec alt vcta"><div class="w">${lbl('A more intelligent built world')}<h2 class="h2 rv">Build what’s next. <em>With intelligence built in.</em></h2><p class="lead rv">One connected intelligence across every stage, every project and every asset class. Smarter projects. Stronger portfolios. A brighter tomorrow.</p><div class="btns rv"><a class="btn ext" href="${LIVE}" target="_blank" rel="noopener">Book a walkthrough</a><a class="btn ghost" href="/portfolio/biltflow/">Biltflow at Hunt Global</a></div></div></section>`
+<section class="sec alt vcta"><div class="w">${lbl('A more intelligent built world')}<h2 class="h2 rv">Build what’s next. <em>With intelligence built in.</em></h2><p class="lead rv">One connected intelligence across every stage, every project and every asset class. Smarter projects. Stronger portfolios. A brighter tomorrow.</p><div class="btns rv"><a class="btn ext" href="${LIVE}" target="_blank" rel="noopener">Book a walkthrough</a><a class="btn ghost" href="/portfolio/biltflow/">Biltflow at Talentbridge</a></div></div></section>`
   });
 }
 
@@ -150,7 +150,7 @@ const out = {};
   const id = 'replaice', R = f => A(id, f), LIVE = 'https://replaice.ai/';
   const PRODUCTS = [
     { k: 'Construction & compliance OS', t: 'BiltFlow', s: 'The intelligent operating system for construction.', p: 'Connect feasibility, drawings and takeoff with procurement, project delivery, claims and reporting.', f: ['BOQ Engine & Estimator', 'Vault & ProcureFlow', 'Pulse, PayFlow & ResourceFlow'], href: '/ventures/biltflow/', img: R('biltflow-feasibility.webp'), flowCap: 'BiltFlow workflow', flow: ['Feasibility — assess the site before committing', 'Vault — review drawing revisions', 'Pulse + ProcureFlow — review schedule and tender impacts', 'ResourceFlow — match workforce capacity to demand'] },
-    { k: 'Physical AI & robotics', t: 'NorthStar', s: 'See more. Detect earlier. Act smarter.', p: 'Use drones, robotics and visual AI to inspect physical sites and connect observations to project records.', f: ['Autonomous inspection', 'Visual risk detection', 'Drawing & schedule links'], href: 'https://northstar.biltflow.com', flowCap: 'NorthStar workflow · illustrative data', flow: ['Start drone inspection · Zone B', 'Scan facade and flag deviation', 'Compare against the baseline', 'Link observation to drawing and schedule'], extra: 'Drone · Humanoid · Quadruped · AI & IoT enabled smart wearable' },
+    { k: 'Physical AI & robotics', t: 'Skyforge', s: 'See more. Detect earlier. Act smarter.', p: 'Use drones, robotics and visual AI to inspect physical sites and connect observations to project records.', f: ['Autonomous inspection', 'Visual risk detection', 'Drawing & schedule links'], href: 'https://skyforge.biltflow.com', flowCap: 'Skyforge workflow · illustrative data', flow: ['Start drone inspection · Zone B', 'Scan facade and flag deviation', 'Compare against the baseline', 'Link observation to drawing and schedule'], extra: 'Drone · Humanoid · Quadruped · AI & IoT enabled smart wearable' },
     { k: 'Enterprise knowledge intelligence', t: 'HybridRAG Agent', s: 'Give every agent the context it needs.', p: 'Turn documents, data and institutional knowledge into grounded context for enterprise AI.', f: ['Multimodal ingestion', 'Vector, graph & BM25 retrieval', 'MCP & API integration'], href: 'https://hybridragagent.com', flowCap: 'How it grounds answers', flow: ['ETL for AI data — cleanse and process images, documents, and connected data sources', 'Structure them into datasets that preserve meaning for retrieval', 'High-precision hybrid search — vector, BM25 full-text and tensor retrieval', 'Custom scoring and reranking select the most relevant context'] },
     { k: 'Autonomous IT & customer support', t: 'Replaice Desk', s: 'Resolve requests across every channel.', p: 'Handle Level 1 support and assist Level 2 teams across voice, messaging, email and web.', f: ['Omnichannel intake', 'Knowledge-backed resolution', 'Smart escalation & human handoff'], href: 'https://desk.dev.replaice.co/', flowCap: 'Replaice Desk workflow · illustrative data', flow: ['Receive account access request', 'Classify ticket and retrieve policy', 'Execute authorized reset workflow', 'Close ticket or route exception to an agent'] },
     { k: 'Secure document intelligence', t: 'Janavy', s: 'Protect documents and govern access.', p: 'Share sensitive files and manage agreement workflows with controlled access and audit visibility.', f: ['Secure document sharing', 'NDA and agreement workflows', 'Document analytics'], href: 'https://janavy.com', flowCap: 'Janavy workflow · illustrative data', flow: ['Upload confidential agreement', 'Configure viewer access and NDA', 'Record authorized recipient view', 'Update document activity history'] },
@@ -161,7 +161,7 @@ const out = {};
     logo: `<img src="${R('logo.png')}" alt="Replaice">`,
     nav: [['#platforms', 'Platforms'], ['#what', 'What we do'], ['#security', 'Security'], ['#solutions', 'Solutions']],
     cta: ['https://replaice.ai/contact/', 'Request a demo'],
-    foot: { tag: 'Enterprise Agentic AI + Physical AI. Specialized platforms for construction, robotics, compliance, enterprise knowledge, customer support, engagement and healthcare.', links: [['#platforms', 'Platforms'], ['#solutions', 'Solutions'], ['#security', 'Security'], ['https://replaice.ai/contact/', 'Contact'], ['https://replaice.ai/privacy/', 'Privacy'], ['https://replaice.ai/terms/', 'Terms']], copy: '© 2026 Replaice Technologies · A Hunt Global company', site: LIVE },
+    foot: { tag: 'Enterprise Agentic AI + Physical AI. Specialized platforms for construction, robotics, compliance, enterprise knowledge, customer support, engagement and healthcare.', links: [['#platforms', 'Platforms'], ['#solutions', 'Solutions'], ['#security', 'Security'], ['https://replaice.ai/contact/', 'Contact'], ['https://replaice.ai/privacy/', 'Privacy'], ['https://replaice.ai/terms/', 'Terms']], copy: '© 2026 Replaice Technologies · A Talentbridge company', site: LIVE },
     body: `
 <section class="vhero sec deep" style="padding-top:clamp(70px,10vw,140px)"><div class="w grid">
   <div>${lbl('Enterprise Agentic AI + Physical AI')}
@@ -196,7 +196,7 @@ const out = {};
   <div class="cards">
     <div class="card rv"><span class="k">Enterprise AI transformation</span><h3 class="h3">Turn institutional knowledge into production-ready intelligence.</h3><p>Transform enterprise data, workflows and expertise into secure AI systems.</p>${ul(['Discover high-impact AI opportunities', 'Connect business knowledge, applications and models', 'Deploy governed workflows and measure performance'])}</div>
     <div class="card rv"><span class="k">Agentic AI platforms</span><h3 class="h3">Put intelligence to work.</h3><p>Automate complex processes and coordinate execution across enterprise systems.</p>${ul(['Specialized enterprise AI for operational workflows', 'Agents that plan and take authorized actions', 'Cross-system orchestration with human oversight'])}</div>
-    <div class="card rv"><span class="k">Physical AI & robotics</span><h3 class="h3">Bring intelligence into the real world.</h3><p>NorthStar combines drones, robotics, computer vision and agents to optimize physical operations.</p>${ul(['Autonomous site capture and analysis', 'Visual detection of progress, quality and safety issues', 'Evidence linked to drawings, quantities and schedules'])}</div>
+    <div class="card rv"><span class="k">Physical AI & robotics</span><h3 class="h3">Bring intelligence into the real world.</h3><p>Skyforge combines drones, robotics, computer vision and agents to optimize physical operations.</p>${ul(['Autonomous site capture and analysis', 'Visual detection of progress, quality and safety issues', 'Evidence linked to drawings, quantities and schedules'])}</div>
   </div>
 </div></section>
 
@@ -229,7 +229,7 @@ const out = {};
   </div>
 </div></section>
 
-<section class="sec vcta"><div class="w">${lbl('Get started')}<h2 class="h2 rv">Your enterprise is ready for <em>intelligent action.</em></h2><p class="lead rv">Build connected operations with specialized agentic platforms.</p><div class="btns rv"><a class="btn ext" href="https://replaice.ai/contact/" target="_blank" rel="noopener">Request a demo</a><a class="btn ghost" href="/portfolio/replaice-technologies/">Replaice at Hunt Global</a></div></div></section>`
+<section class="sec vcta"><div class="w">${lbl('Get started')}<h2 class="h2 rv">Your enterprise is ready for <em>intelligent action.</em></h2><p class="lead rv">Build connected operations with specialized agentic platforms.</p><div class="btns rv"><a class="btn ext" href="https://replaice.ai/contact/" target="_blank" rel="noopener">Request a demo</a><a class="btn ghost" href="/portfolio/replaice-technologies/">Replaice at Talentbridge</a></div></div></section>`
   });
 }
 
@@ -246,7 +246,7 @@ const out = {};
     logo: `<span class="hjlogo"><i aria-hidden="true">H</i><span>hunt<b>jobs</b>.ai</span></span>`,
     nav: [['#seekers', 'Find a job'], ['#recruiters', 'For recruiters'], ['#how', 'How it works'], ['#stories', 'Stories']],
     cta: [LIVE, 'Start now for free'],
-    foot: { tag: 'Your next opportunity, delivered in a heartbeat. An AI-powered jobs marketplace — on the App Store and Google Play.', links: [['https://huntjobs.ai/for-recruiters', 'For recruiters'], ['https://huntjobs.ai/blogs', 'Blogs'], ['https://huntjobs.ai/faqs', 'FAQs'], ['https://huntjobs.ai/contact', 'Contact'], ['https://www.linkedin.com/company/huntjobs/', 'LinkedIn'], ['https://www.instagram.com/huntjobs.ai/', 'Instagram'], ['https://huntjobs.ai/privacy-policy', 'Privacy'], ['https://huntjobs.ai/terms-and-conditions', 'Terms']], copy: '© 2026 HuntJobs.ai · A Hunt Global company', site: LIVE },
+    foot: { tag: 'Your next opportunity, delivered in a heartbeat. An AI-powered jobs marketplace — on the App Store and Google Play.', links: [['https://huntjobs.ai/for-recruiters', 'For recruiters'], ['https://huntjobs.ai/blogs', 'Blogs'], ['https://huntjobs.ai/faqs', 'FAQs'], ['https://huntjobs.ai/contact', 'Contact'], ['https://www.linkedin.com/company/huntjobs/', 'LinkedIn'], ['https://www.instagram.com/huntjobs.ai/', 'Instagram'], ['https://huntjobs.ai/privacy-policy', 'Privacy'], ['https://huntjobs.ai/terms-and-conditions', 'Terms']], copy: '© 2026 HuntJobs.ai · A Talentbridge company', site: LIVE },
     body: `
 <section class="vhero"><div class="w grid">
   <div>${lbl('AI · Talent marketplace')}
@@ -307,7 +307,7 @@ const out = {};
     logo: `<span style="font:700 26px/1 var(--f);letter-spacing:-.04em">tribe<span style="color:var(--acc)">.</span></span>`,
     nav: [['#rent', 'Rent and rewards'], ['#hoods', 'Tribehoods'], ['#sarah', 'Ask Sarah'], ['#app', 'The app']],
     cta: [LIVE, 'Find my home'],
-    foot: { tag: 'A place to belong, not just a place to live. Rent and Rewards across Sydney’s Tribehoods.', links: [['#rent', 'Rent and rewards'], ['#hoods', 'Tribehoods'], ['#app', 'The app'], ['https://tribeapp.com.au/tribev6/terms', 'Terms'], ['https://tribeapp.com.au/tribev6/privacy', 'Privacy']], copy: '© 2026 Tribe · A Hunt Global company', site: LIVE },
+    foot: { tag: 'A place to belong, not just a place to live. Rent and Rewards across Sydney’s Tribehoods.', links: [['#rent', 'Rent and rewards'], ['#hoods', 'Tribehoods'], ['#app', 'The app'], ['https://tribeapp.com.au/tribev6/terms', 'Terms'], ['https://tribeapp.com.au/tribev6/privacy', 'Privacy']], copy: '© 2026 Tribe · A Talentbridge company', site: LIVE },
     body: `
 <section class="vhero" style="padding-bottom:clamp(80px,10vw,140px)"><div class="w grid">
   <div>${lbl('Rent with Tribe')}
@@ -365,7 +365,7 @@ const out = {};
   </div>
 </div></section>
 
-<section class="sec alt vcta"><div class="w">${lbl('Your Tribe, unlocked')}<h2 class="h2 rv">This is what renting was always <em>supposed to feel like.</em></h2><div class="btns rv" style="margin-top:34px"><a class="btn ext" href="${LIVE}" target="_blank" rel="noopener">Find my Tribe home</a><a class="btn ghost" href="/portfolio/tribe/">Tribe at Hunt Global</a></div></div></section>`
+<section class="sec alt vcta"><div class="w">${lbl('Your Tribe, unlocked')}<h2 class="h2 rv">This is what renting was always <em>supposed to feel like.</em></h2><div class="btns rv" style="margin-top:34px"><a class="btn ext" href="${LIVE}" target="_blank" rel="noopener">Find my Tribe home</a><a class="btn ghost" href="/portfolio/tribe/">Tribe at Talentbridge</a></div></div></section>`
   });
 }
 
